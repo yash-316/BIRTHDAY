@@ -3,10 +3,9 @@
 //   caption:  optional, '' hides it
 //   position: which part stays visible in the card crop, e.g. 'center top'
 export const memories = [
-  { src: 'assets/photos/placeholder-1.svg', caption: 'My first superhero.' },
-  { src: 'assets/photos/placeholder-2.svg', caption: 'The man behind our smiles.' },
-  { src: 'assets/photos/placeholder-3.svg', caption: 'Together is our favourite place to be.' },
-  { src: 'assets/photos/placeholder-4.svg', caption: 'My biggest supporter.' },
-  { src: 'assets/photos/placeholder-5.svg', caption: 'A moment to remember forever.' },
-  { src: 'assets/photos/placeholder-6.svg', caption: 'Home is wherever you are.' },
+  { src: 'assets/photos/photo-1.jpg', caption: 'My first superhero.' },
+  { src: 'assets/photos/photo-2.jpg', caption: 'The man behind our smiles.' },
+  { src: 'assets/photos/photo-3.jpg', caption: 'Together is our favourite place to be.' },
+  { src: 'assets/photos/photo-4.jpg', caption: 'My biggest supporter.' },
+  { src: 'assets/photos/photo-5.jpg', caption: 'A moment to remember forever.' },
 ]
