@@ -1,0 +1,32 @@
+@keyframes flash { 0% { opacity: 0; } 12% { opacity: .95; } 100% { opacity: 0; } }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } }
+@keyframes twinkle { 50% { opacity: .35; } }
+@keyframes flicker { 0%, 100% { transform: scale(1, 1) rotate(0); } 35% { transform: scale(.9, 1.2) rotate(3deg); } 70% { transform: scale(1.05, .9) rotate(-3deg); } }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes hop { 50% { transform: translateY(-9px); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes clap-l { from { rotate: 0deg; } to { rotate: 9deg; } }
+@keyframes clap-r { from { rotate: 0deg; } to { rotate: -9deg; } }
+
+.ill-person { animation: bob 3.2s ease-in-out infinite; }
+.ill-eyes, .ill-flame { transform-box: fill-box; transform-origin: center; }
+.ill-eyes { animation: blink 4.3s infinite; }
+.ill-flame { transform-origin: 50% 100%; animation: flicker .9s ease-in-out infinite; }
+.is-party .ill-hopper { animation: hop .6s ease-in-out infinite; }
+
+/* arm rigs: shoulder rotates the whole arm, elbow rotates the forearm */
+.ill-arm-l.ill-clapper { transform: rotate(calc(var(--clap, 0) * -12deg + var(--cheer, 0) * 130deg)); }
+.ill-arm-r.ill-clapper { transform: rotate(calc(var(--clap, 0) * 12deg - var(--cheer, 0) * 130deg)); }
+.ill-arm-l .ill-fore { transform: rotate(calc(var(--clap, 0) * (1 - var(--cheer, 0)) * -100deg)); }
+.ill-arm-r .ill-fore { transform: rotate(calc(var(--clap, 0) * (1 - var(--cheer, 0)) * 100deg)); }
+.is-clapping .ill-arm-l.ill-clapper .ill-fore { animation: clap-l .28s ease-in-out infinite alternate; }
+.is-clapping .ill-arm-r.ill-clapper .ill-fore { animation: clap-r .28s ease-in-out infinite alternate; }
+.ill-arm-l.ill-father { transform: rotate(calc(var(--knife, 0) * -10deg - var(--cut, 0) * 8deg + var(--cheer, 0) * 40deg)); }
+.ill-arm-l.ill-father .ill-fore { transform: rotate(calc(-25deg - var(--knife, 0) * 60deg + var(--cut, 0) * 28deg - var(--cheer, 0) * 40deg)); }
+.ill-arm-r.ill-father { transform: rotate(calc(var(--cheer, 0) * -125deg)); }
+.ill-layers { opacity: var(--slice, 0); }
+.ill-slice { transform: translateY(calc(var(--slice, 0) * 12px)) scale(calc(1 + var(--slice, 0) * .12)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
